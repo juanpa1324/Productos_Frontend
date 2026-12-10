@@ -31,7 +31,7 @@ export default function AddPayment({ onFinalize }) {
   const { user } = useAuth();
   const { payment, updatePayment, updateStepOrder } = useProducts();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { register, handleSubmit, control, reset, setValue, formState: { errors } } = useForm({
+  const { register, handleSubmit, control, setValue, formState: { errors } } = useForm({
     resolver: zodResolver(paymentSchema),
     shouldUnregister: true,
     defaultValues: { paymentMethod: payment.paymentMethod ?? "pickup", userName: user?.username ?? "" },
@@ -57,10 +57,7 @@ export default function AddPayment({ onFinalize }) {
           <legend className="sr-only">Elige un método</legend>
           {[["pickup", "Recoger en tienda"], ["card", "Pago con tarjeta"]].map(([value, label]) => (
             <label key={value} className="flex items-center gap-2">
-              <input {...methodField} type="radio" value={value}
-                onChange={() => {
-                  reset({ paymentMethod: value, userName: user?.username ?? "" });
-                }} />
+              <input {...methodField} type="radio" value={value} />
               {label}
             </label>
           ))}

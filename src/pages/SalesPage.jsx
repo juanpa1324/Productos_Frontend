@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { toast } from "react-toastify";
 import { createOrderRequest } from "../api/orders";
 import { errorMessages } from "../api/errorMessages";
 import AddAddress from "../components/AddAddress";
@@ -43,7 +42,6 @@ export default function SalesPage() {
       await createOrderRequest(order);
       removeOrderedItems(order.items);
       if (!mounted.current) return;
-      toast.success("Pedido registrado.");
       navigate("/orders", { replace: true });
     } catch (error) {
       if (!mounted.current) return;

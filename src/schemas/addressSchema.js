@@ -9,9 +9,7 @@ export const addressSchema = z.object({
     .min(10, "La dirección debe tener al menos 10 caracteres.")
     .max(200, "La dirección no puede exceder 200 caracteres.")
     .regex(/^[\p{L}\p{M}\p{N} .,#-]+$/u, "La dirección contiene caracteres no válidos."),
-  phone: z.string().trim()
-    .regex(/^\+?[\d ()-]+$/, "Usa números, espacios, paréntesis, guiones y un signo + inicial.")
-    .transform((phone) => phone.replace(/\s+/g, ""))
-    .refine((phone) => /^\d{10,15}$/.test(phone.replace(/\D/g, "")),
-      "El teléfono debe contener de 10 a 15 dígitos."),
+  phone: z.string().trim().min(7, "El teléfono es demasiado corto.").max(20, "El teléfono supera 20 caracteres.")
+    .regex(/^\+?[\d ()-]+$/, "Formato de teléfono inválido.")
+    .refine((phone) => phone.replace(/\D/g, "").length >= 7, "Ingresa al menos 7 dígitos."),
 });

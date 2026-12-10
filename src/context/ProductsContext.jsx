@@ -16,11 +16,10 @@ export function ProductsProvider({ children }) {
   const [stepOrder, updateStepOrder] = useState(1);
 
   const { totalProducts, subtotal, iva, total } = useMemo(() => {
-    const { units, amount } = cart.reduce((totals, item) => ({
+    const { units, subtotalCents } = cart.reduce((totals, item) => ({
       units: totals.units + item.toSell,
-      amount: totals.amount + item.price * item.toSell,
-    }), { units: 0, amount: 0 });
-    const subtotalCents = Math.round(amount * 100);
+      subtotalCents: totals.subtotalCents + Math.round(item.price * 100) * item.toSell,
+    }), { units: 0, subtotalCents: 0 });
     const ivaCents = Math.round(subtotalCents * 0.16);
     return {
       totalProducts: units,

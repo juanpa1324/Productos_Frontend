@@ -55,7 +55,7 @@ export default function OrderCard({ order, isAdmin, onUpdate, onDelete }) {
     <article className="min-w-0 rounded-lg bg-zinc-800 p-4">
       <header className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-semibold">Pedido <span className="font-mono">#{order._id.slice(-8)}</span></h2>
+          <h2 className="font-semibold">Pedido <span className="break-all font-mono">#{order._id}</span></h2>
           <time dateTime={order.createdAt} className="text-sm text-zinc-300">{dateFormat.format(new Date(order.createdAt))}</time>
         </div>
         <span className={`flex items-center gap-1 text-sm ${color}`}><Icon aria-hidden="true" />{label}</span>

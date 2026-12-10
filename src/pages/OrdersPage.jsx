@@ -26,7 +26,7 @@ export default function OrdersPage() {
       {orders?.length === 0 && (
         <p>Por ahora no hay pedidos. {!isAdmin && <Link to="/getallproducts" className="text-sky-300">Ver catálogo</Link>}</p>
       )}
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 sm:grid-cols-2 md:grid-cols-3">
         {orders?.map((order) => (
           <OrderCard key={order._id} order={order} isAdmin={isAdmin}
             onUpdate={(updated) => setOrders((current) => current.map((item) =>
